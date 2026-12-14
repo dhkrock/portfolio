@@ -1,6 +1,7 @@
 /* Daniel Kim, personal site. Plain CSS, system fonts. */
 
 :root {
+  color-scheme: light;
   --ink: #141414;
   --grey: #666;
   --rule: #ddd;
@@ -182,7 +183,8 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
 .contact p { font-size: 20px; }
 #copy-email {
   font: 13px var(--sans);
-  background: none;
+  color: var(--ink);
+  background: #fff;
   border: 1px solid #aaa;
   border-radius: 3px;
   padding: 2px 8px;

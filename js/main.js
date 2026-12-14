@@ -121,6 +121,11 @@ copyBtn.addEventListener("click", async () => {
     copyBtn.textContent = "copied";
     setTimeout(() => (copyBtn.textContent = "copy"), 2000);
   } catch {
-    copyBtn.textContent = "couldn't copy, sorry";
+    // clipboard blocked (some embeds do this): select the address so Ctrl+C works
+    const a = document.querySelector('#contact a[href^="mailto:"]');
+    const r = document.createRange(); r.selectNodeContents(a);
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    copyBtn.textContent = "selected, press Ctrl+C";
+    setTimeout(() => (copyBtn.textContent = "copy"), 3000);
   }
 });
