@@ -33,8 +33,8 @@ export const projects = [
     title: "slate",
     year: "2026",
     status: "wip",
-    blurb: "A very fast, newspaper-style list of the day's games (NFL, NBA, NHL, college, soccer, LoL esports) with the TV channel or streaming service next to every score.",
-    stack: ["HTML", "CSS", "vanilla JS", "ESPN + LoL Esports feeds"],
+    blurb: "A fast, newspaper-style listing of the day's games, from the NFL to CS2, with the TV channel or stream next to every score.",
+    stack: ["HTML", "CSS", "vanilla JS", "Cloudflare Workers", "ESPN + LoL Esports + PandaScore"],
     links: {},
   },
   {
