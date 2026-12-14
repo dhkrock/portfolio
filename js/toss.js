@@ -174,7 +174,7 @@ export function initToss({ canvas, onFind, onThrow }) {
       ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x, H); ctx.stroke();
       prop(i, x + zoneW() / 2, gy, t);
       ctx.fillStyle = i === 4 ? "rgba(255,255,255,.75)" : "rgba(22,20,15,.55)";
-      ctx.font = `500 ${Math.min(11, Math.floor(zoneW() / 8.5))}px 'JetBrains Mono', monospace`; ctx.textAlign = "center";
+      ctx.font = `500 ${Math.min(11, Math.floor(zoneW() / 8.5))}px Helvetica, Arial, sans-serif`; ctx.textAlign = "center";
       ctx.fillText(z.name.toUpperCase(), x + zoneW() / 2, gy + 26);
     });
     ctx.strokeStyle = "#16140f"; ctx.lineWidth = 1.5;
@@ -225,7 +225,7 @@ export function initToss({ canvas, onFind, onThrow }) {
     ctx.fillStyle = "#2f6fde"; ctx.fillRect(-9, -22, 8, 22); ctx.strokeRect(-9, -22, 8, 22); ctx.fillRect(1, -22, 8, 22); ctx.strokeRect(1, -22, 8, 22);
     // torso
     ctx.fillStyle = "#16140f"; ctx.fillRect(-11, -46 + bob, 22, 25);
-    ctx.fillStyle = "#e5372b"; ctx.font = "bold 11px Inter, sans-serif"; ctx.textAlign = "center"; ctx.fillText("U", 0, -29 + bob);
+    ctx.fillStyle = "#e5372b"; ctx.font = "bold 11px Helvetica, Arial, sans-serif"; ctx.textAlign = "center"; ctx.fillText("U", 0, -29 + bob);
     // head
     ctx.fillStyle = "#f2c9a0"; ctx.fillRect(-10, -66 + bob, 20, 19); ctx.strokeRect(-10, -66 + bob, 20, 19);
     ctx.fillStyle = "#6b3f1f"; ctx.fillRect(-11, -70 + bob, 22, 7);
