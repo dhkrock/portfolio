@@ -11,6 +11,15 @@
 
 export const projects = [
   {
+    slug: "luau-playground",
+    title: "Luau Playground",
+    year: "2026",
+    status: "live",
+    blurb: "I wrote a Luau interpreter from scratch in TypeScript (lexer, parser, tree-walking evaluator) so I could see what actually happens when my Roblox code runs. You can write Luau in the browser and watch the tokens and syntax tree update as you type.",
+    stack: ["TypeScript", "Vite", "Web Workers"],
+    links: { live: "https://dhkrock.github.io/luau-playground/", repo: "https://github.com/dhkrock/luau-playground" },
+  },
+  {
     slug: "slate",
     title: "slate",
     year: "2026",
@@ -35,15 +44,6 @@ export const projects = [
     status: "wip",
     blurb: "A small puzzle game where you slingshot around planets to reach the goal.",
     stack: ["TypeScript", "Canvas"],
-    links: {},
-  },
-  {
-    slug: "luau-playground",
-    title: "Luau Playground",
-    year: "2026",
-    status: "wip",
-    blurb: "A Lua/Luau interpreter written in TypeScript, with a playground so you can run code in the browser.",
-    stack: ["TypeScript", "interpreters"],
     links: {},
   },
   {
