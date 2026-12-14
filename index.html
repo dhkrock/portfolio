@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daniel Kim, full-stack engineer</title>
+  <meta name="description" content="Daniel Kim is a full-stack engineer who modernized trading platforms at Fidelity and builds games and side projects on the side." />
+  <meta name="theme-color" content="#f3efe7" />
+  <meta property="og:title" content="Daniel Kim, full-stack engineer" />
+  <meta property="og:description" content="Trading systems by day, games by night. Java, Spring Boot, Angular, AWS, and a Roblox game called Magnet Toss." />
+  <meta property="og:image" content="assets/magnet-toss/mythic.webp" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2316140f'/><path d='M18 16v18a14 14 0 0 0 28 0V16h-9v18a5 5 0 0 1-10 0V16z' fill='%23e5372b'/><rect x='18' y='16' width='9' height='7' fill='%23f3efe7'/><rect x='37' y='16' width='9' height='7' fill='%23f3efe7'/></svg>" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="ruler" aria-hidden="true"></div>
+    <div class="topbar__row">
+      <a class="mono-logo" href="#top" aria-label="Daniel Kim, home">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 16v18a14 14 0 0 0 28 0V16h-9v18a5 5 0 0 1-10 0V16z" fill="currentColor"/><rect x="18" y="16" width="9" height="7" class="tip"/><rect x="37" y="16" width="9" height="7" class="tip"/></svg>
+        <span>daniel kim</span>
+      </a>
+      <div class="meta mono">
+        <span class="status"><i></i>open to full-stack roles</span>
+        <span class="clock" id="clock">Jim Thorpe, PA</span>
+      </div>
+      <nav class="nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact" class="nav__cta">Say hi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <p class="hello hand">hey, i'm daniel <span aria-hidden="true">👋</span></p>
+      <h1 class="hero__title">
+        I build <span class="u">trading systems</span> by day
+        and <span class="u u--red">games</span> by night.
+      </h1>
+      <ul class="chips" aria-label="Main stack">
+        <li class="chip chip--yellow">Java</li>
+        <li class="chip chip--green">Spring Boot</li>
+        <li class="chip chip--red">Angular</li>
+        <li class="chip chip--blue">AWS</li>
+        <li class="chip chip--ink">Luau</li>
+      </ul>
+      <p class="hero__lede">
+        Full-stack engineer with 4+ years at <strong>Fidelity Investments</strong>, moving
+        municipal-securities trade platforms off COBOL mainframes and onto the cloud.
+        These days I'm shipping <a href="#work">Magnet Toss</a>, a Roblox game, and a
+        handful of <a href="#projects">side projects</a>.
+      </p>
+
+      <!-- Interactive toy -->
+      <figure class="toy" id="toy">
+        <div class="toy__frame">
+          <canvas id="toss" tabindex="0" aria-label="Magnet toss mini game. Hold space or press and hold to charge, release to throw."></canvas>
+          <div class="toy__hud mono">
+            <span id="toy-hint">hold <kbd>space</kbd> or press &amp; hold to throw</span>
+            <span id="toy-dist">0 m</span>
+          </div>
+          <div class="find" id="find" hidden>
+            <span class="find__rarity" id="find-rarity">Rare</span>
+            <p class="find__text" id="find-text"></p>
+            <span class="find__zone mono" id="find-zone"></span>
+          </div>
+        </div>
+        <figcaption class="toy__cap mono">
+          <span>Every throw pulls back a fact about me. Farther zones find rarer ones.</span>
+          <span class="collection" id="collection" aria-live="polite"></span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- SELECTED WORK -->
+    <section class="section" id="work">
+      <header class="section__head">
+        <span class="mono idx">01</span>
+        <h2>Selected work</h2>
+        <p class="mono muted">things I'm proudest of</p>
+      </header>
+
+      <article class="feature reveal">
+        <div class="feature__media">
+          <div class="carousel" id="carousel">
+            <img src="assets/magnet-toss/mythic.webp" alt="Magnet Toss key art: a player throws a magnet across five zones and pulls back a Mythic Phoenix Core." loading="lazy" width="1600" height="900" />
+            <img src="assets/magnet-toss/black-hole.webp" alt="Magnet Toss: the Black Hole zone in the Space world." loading="lazy" width="1600" height="900" />
+            <img src="assets/magnet-toss/rainbow.webp" alt="Magnet Toss: a Rainbow variant treasure." loading="lazy" width="1600" height="900" />
+            <img src="assets/magnet-toss/winter.webp" alt="Magnet Toss: the limited Winter Event." loading="lazy" width="1600" height="900" />
+            <img src="assets/magnet-toss/how-far.webp" alt="Magnet Toss: how far can you throw?" loading="lazy" width="1600" height="900" />
+          </div>
+          <div class="carousel__dots" id="carousel-dots" role="tablist" aria-label="Screenshots"></div>
+        </div>
+        <div class="feature__body">
+          <div class="feature__title">
+            <img src="assets/magnet-toss/icon.webp" alt="" width="56" height="56" />
+            <div>
+              <h3>Magnet Toss</h3>
+              <p class="mono muted">Roblox game · solo build · 2026</p>
+            </div>
+          </div>
+          <p>
+            A throw-and-collect game: hurl a magnet across the map and it drags back a treasure
+            from the zone it lands in. I designed and built the whole thing myself, from the
+            server-authoritative throw logic to the economy, live events and store art pipeline.
+          </p>
+          <ul class="stats">
+            <li><b>60</b><span>treasures, 6 rarities, 5 variants</span></li>
+            <li><b>2</b><span>worlds, 10 zones (Earth to a Black Hole)</span></li>
+            <li><b>16k</b><span>lines of Luau across 109 modules</span></li>
+            <li><b>CI</b><span>unit tests, lint &amp; format on every push</span></li>
+          </ul>
+          <details class="more">
+            <summary>How it's built</summary>
+            <ul>
+              <li>Plain Luau synced into Studio with Rojo, so the game lives in Git like any other codebase.</li>
+              <li>The server decides every result. The client only reports how full the throw meter was, which keeps it cheat-resistant.</li>
+              <li>Game rules are pure functions (loot rolls, income, quests, offline earnings, storms) tested headless with Lune in GitHub Actions.</li>
+              <li>Global storms every half hour, limited-time events driven by config, daily quests, streak gifts, invites and a roaming merchant.</li>
+              <li>A pacing simulator tunes the economy: a free player reaches Space in about a week and the Black Hole in about a month.</li>
+              <li>Store and badge icons are rendered from code with a small Node pipeline.</li>
+            </ul>
+          </details>
+          <div class="tags"><span>Luau</span><span>Rojo</span><span>Lune</span><span>GitHub Actions</span><span>Game design</span><span>Live ops</span></div>
+        </div>
+      </article>
+
+      <article class="case reveal">
+        <div class="case__label mono">Fidelity Investments · 2022 to 2026</div>
+        <h3>Modernizing MSRB &amp; SIR: mainframe to cloud</h3>
+        <div class="case__grid">
+          <div>
+            <p>
+              I helped rebuild the Municipal Securities Rulemaking Board (MSRB) application, moving
+              it off on-prem COBOL and mainframe infrastructure onto <b>Java, Spring Boot, Angular and AWS</b>.
+              I then owned the end-to-end migration of the Short Interest Ratio (SIR) app with a sister team.
+            </p>
+            <p>
+              Both were designed around an MVC architecture with a centralized controller, turning
+              decades-old business workflows into services people could actually maintain. I also built and
+              validated a <b>Drools rules engine</b> that enforces MSRB regulatory rules, plus the UI
+              business users use to review its outcomes.
+            </p>
+          </div>
+          <div class="flow" aria-label="Migration path">
+            <div class="flow__node flow__node--old"><span class="mono">before</span>COBOL · mainframe · on-prem</div>
+            <div class="flow__arrow" aria-hidden="true"></div>
+            <div class="flow__node"><span class="mono">after</span>Spring Boot services · Drools rules · Angular UI · AWS</div>
+            <ul class="flow__facts">
+              <li><b>+45%</b> runtime performance vs. the legacy benchmark</li>
+              <li><b>Fridays</b> release train via Jenkins + Docker, timed around market open and close</li>
+              <li><b>Prod</b> support for high-volume, business-critical trade processing</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SIDE PROJECTS -->
+    <section class="section" id="projects">
+      <header class="section__head">
+        <span class="mono idx">02</span>
+        <h2>Side projects</h2>
+        <p class="mono muted">things I build to learn</p>
+      </header>
+      <div class="filters mono" id="filters" role="toolbar" aria-label="Filter projects">
+        <button data-filter="all" class="is-on">All</button>
+        <button data-filter="live">Shipped</button>
+        <button data-filter="wip">In the workshop</button>
+        <button data-filter="archive">Hackathons</button>
+      </div>
+      <div class="grid" id="project-grid"></div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience">
+      <header class="section__head">
+        <span class="mono idx">03</span>
+        <h2>Experience</h2>
+        <p class="mono muted">the short version</p>
+      </header>
+      <ol class="timeline">
+        <li class="reveal">
+          <span class="mono when">2022 to 2026</span>
+          <div>
+            <h3>Full Stack Software Engineer <span class="muted">· Fidelity Investments</span></h3>
+            <p>Boston, MA &amp; Westlake, TX. Led legacy-to-cloud migrations for MSRB and SIR, built a Drools regulatory rules engine, ran the Friday release cadence and supported trade processing in production.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="mono when">2021 to 2022</span>
+          <div>
+            <h3>IT Technician <span class="muted">· Boston University</span></h3>
+            <p>Remote and on-site support for faculty, students and staff across a high-volume queue. Trained new hires on queue operations and troubleshooting.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="mono when">2018 to 2022</span>
+          <div>
+            <h3>B.S. Computer Science <span class="muted">· Boston University</span></h3>
+            <p>Plus a few hackathons along the way: an Appsmith Challenge win and a Wolfram Top 25.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="toolbox reveal">
+        <div><h4 class="mono">backend</h4><p>Java · Spring Boot · Drools · Node.js · Flask · REST · MVC</p></div>
+        <div><h4 class="mono">frontend</h4><p>Angular · React · React Router · JavaScript · HTML/CSS</p></div>
+        <div><h4 class="mono">cloud &amp; data</h4><p>AWS · Docker · Jenkins · MySQL · MongoDB · Redis</p></div>
+        <div><h4 class="mono">also</h4><p>Python · C · Luau · Git · Jasmine · Karma · pandas</p></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <p class="hand">so, what are we building?</p>
+      <h2 class="contact__title">Let's make something<br /><em>that endures.</em></h2>
+      <div class="contact__actions">
+        <button class="btn btn--big" id="copy-email" data-email="dhkrock@outlook.com">
+          <span class="mono">dhkrock@outlook.com</span>
+          <span class="btn__hint" id="copy-hint">click to copy</span>
+        </button>
+        <a class="btn" href="mailto:dhkrock@outlook.com">Email</a>
+        <a class="btn" href="https://www.linkedin.com/in/dhkrock" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/dhkrock" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    <span>© <span id="year">2026</span> Daniel Kim</span>
+    <span>Hand-built, no framework. Throw count: <b id="throw-count">0</b></span>
+    <a href="#top">back to top ↑</a>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
