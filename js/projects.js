@@ -11,6 +11,42 @@
 
 export const projects = [
   {
+    slug: "slate",
+    title: "Slate",
+    year: "2026",
+    status: "wip",
+    blurb: "What channel is the game on? A fast, plain-text guide to which TV or streaming service has every game tonight, esports included.",
+    stack: ["JavaScript", "ESPN API", "LoL Esports API"],
+    links: {},
+  },
+  {
+    slug: "sketchroom",
+    title: "Sketchroom",
+    year: "2026",
+    status: "wip",
+    blurb: "A whiteboard a few people can draw on at the same time, synced live over WebSockets.",
+    stack: ["React", "Node.js", "WebSockets"],
+    links: {},
+  },
+  {
+    slug: "orbit",
+    title: "Orbit",
+    year: "2026",
+    status: "wip",
+    blurb: "A small puzzle game where you slingshot around planets to reach the goal.",
+    stack: ["TypeScript", "Canvas"],
+    links: {},
+  },
+  {
+    slug: "luau-playground",
+    title: "Luau Playground",
+    year: "2026",
+    status: "wip",
+    blurb: "A Lua/Luau interpreter written in TypeScript, with a playground so you can run code in the browser.",
+    stack: ["TypeScript", "interpreters"],
+    links: {},
+  },
+  {
     slug: "task2go",
     title: "Task2Go",
     year: "2021",
