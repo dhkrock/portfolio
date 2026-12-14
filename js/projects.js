@@ -12,11 +12,11 @@
 export const projects = [
   {
     slug: "slate",
-    title: "Slate",
+    title: "slate",
     year: "2026",
     status: "wip",
-    blurb: "What channel is the game on? A fast, plain-text guide to which TV or streaming service has every game tonight, esports included.",
-    stack: ["JavaScript", "ESPN API", "LoL Esports API"],
+    blurb: "A very fast, newspaper-style list of the day's games (NFL, NBA, NHL, college, soccer, LoL esports) with the TV channel or streaming service next to every score.",
+    stack: ["HTML", "CSS", "vanilla JS", "ESPN + LoL Esports feeds"],
     links: {},
   },
   {
