@@ -32,10 +32,10 @@ export const projects = [
     slug: "slate",
     title: "slate",
     year: "2026",
-    status: "wip",
+    status: "live",
     blurb: "A fast, newspaper-style listing of the day's games, from the NFL to CS2, with the TV channel or stream next to every score.",
     stack: ["HTML", "CSS", "vanilla JS", "Cloudflare Workers", "ESPN + LoL Esports + PandaScore"],
-    links: {},
+    links: { live: "https://dhkrock.github.io/slate/", repo: "https://github.com/dhkrock/slate" },
   },
   {
     slug: "sketchroom",

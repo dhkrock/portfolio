@@ -102,28 +102,24 @@
     </section>
 
     <section id="fidelity" class="block">
-      <h2>Getting MSRB off the mainframe <small>Fidelity, 2022 to 2026</small></h2>
+      <h2>Fidelity <small>2022 to 2026, Boston and Westlake, TX</small></h2>
       <div class="cols">
         <div>
           <p>
-            Most of my time at Fidelity went into the MSRB application, which handles
-            reporting to the Municipal Securities Rulemaking Board. It ran on COBOL on a
-            mainframe. We moved it to Java and Spring Boot services with an Angular front end on AWS.
+            I spent four years on the systems behind Fidelity's municipal securities and short
+            interest reporting. Most of it was taking apps that ran on COBOL and a mainframe,
+            rebuilding them in Java, Spring Boot and Angular on AWS, and then owning them in production.
+            Both big migrations use MVC with one central controller, which made decades of business
+            rules a lot easier to follow.
           </p>
-          <p>
-            After that I owned the move of SIR (Short Interest Ratio) on the same stack, working
-            with a sister team. Both apps use MVC with one central controller, which made decades of
-            business rules a lot easier to follow.
-          </p>
-          <p>
-            My favorite part was the rules engine. I built and tested a Drools engine that
-            enforces the MSRB's regulatory rules, plus the screens business users use to check what it decided.
-          </p>
-          <p>
-            The new version ended up <span data-doodle="underline">45% faster</span> than the mainframe one.
-            I also ran our Friday releases with Jenkins and Docker, always before the market opened or after it closed,
-            and handled production issues in between.
-          </p>
+          <p>What I worked on, roughly in order:</p>
+          <ul>
+            <li><b>MSRB.</b> Moved reporting for the Municipal Securities Rulemaking Board off the mainframe to Spring Boot services and an Angular UI on AWS. The new version is <span data-doodle="underline">45% faster</span> than the old one.</li>
+            <li><b>MSRB rules engine.</b> My favorite part. A Drools engine that enforces the MSRB's regulatory rules, with screens for business users to review each decision.</li>
+            <li><b>SIR (Short Interest Ratio).</b> Owned the migration end to end with a sister team, both the backend services and the business-facing UI, on the same stack.</li>
+            <li><b>Recon.</b> A reconciliation job that checks that records between systems match. A cron schedule kicks off the match run every day and emails the results, so breaks get caught that morning instead of piling up.</li>
+            <li><b>Releases and production.</b> Ran the Friday release train with Jenkins and Docker, timed around market open and close, and handled QA and production issues for high-volume trade processing.</li>
+          </ul>
         </div>
         <aside class="margin-note">
           <p class="before-after"><s>COBOL, mainframe, on-prem</s><br />Spring Boot, Drools, Angular, AWS</p>
