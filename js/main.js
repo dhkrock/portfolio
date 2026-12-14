@@ -102,9 +102,10 @@ html += sorted.map((p) => {
   const links = [
     p.links?.live && `<a href="${esc(p.links.live)}" target="_blank" rel="noopener">try it</a>`,
     p.links?.repo && `<a href="${esc(p.links.repo)}" target="_blank" rel="noopener">code</a>`,
+    p.links?.more && `<a href="${esc(p.links.more)}">read more</a>`,
   ].filter(Boolean).join("");
   const wip = p.status === "wip" ? " (in progress)" : "";
-  return `<tr class="${p.status === "wip" ? "soon" : ""}">
+  return `<tr id="p-${esc(p.slug)}" class="${p.status === "wip" ? "soon" : ""}">
     <td class="yr">${esc(p.year)}</td>
     <td class="nm">${esc(p.title)}${wip}${p.note ? `<small>${esc(p.note)}</small>` : ""}</td>
     <td class="what">${esc(p.blurb)}<span>${(p.stack || []).map(esc).join(", ")}</span></td>

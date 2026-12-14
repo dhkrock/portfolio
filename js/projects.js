@@ -6,10 +6,19 @@
 //   status   "live" (shipped), "wip" (in the workshop) or "archive" (hackathons and older work)
 //   blurb    one sentence on what it does
 //   stack    list of technologies
-//   links    { live: "https://...", repo: "https://github.com/dhkrock/..." } (either is optional)
+//   links    { live: "https://...", repo: "https://github.com/dhkrock/...", more: "#section" } (all optional)
 //   note     optional short award or highlight, shown under the name
 
 export const projects = [
+  {
+    slug: "magnet-toss",
+    title: "Magnet Toss",
+    year: "2026",
+    status: "live",
+    blurb: "A Roblox game where you throw a magnet as far as you can and it drags back treasure. I built the code, economy, events and store myself. More about it above.",
+    stack: ["Luau", "Rojo", "Lune", "GitHub Actions"],
+    links: { more: "#magnet-toss" },
+  },
   {
     slug: "luau-playground",
     title: "Luau Playground",
