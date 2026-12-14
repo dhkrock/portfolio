@@ -114,15 +114,17 @@
           </p>
           <p>What I worked on, roughly in order:</p>
           <ul>
-            <li><b>MSRB.</b> Moved reporting for the Municipal Securities Rulemaking Board off the mainframe to Spring Boot services and an Angular UI on AWS. The new version is <span data-doodle="underline">45% faster</span> than the old one.</li>
-            <li><b>MSRB rules engine.</b> My favorite part. A Drools engine that enforces the MSRB's regulatory rules, with screens for business users to review each decision.</li>
+            <li><b>MSRB.</b> While we moved off the mainframe, every trade went through both the COBOL system and our new app. On the cloud side a trade lands in S3, which triggers a Lambda that hands it to our Spring Boot service. Results go to PostgreSQL for the Angular UI, and outputs and audit logs go back to S3. The new version is <span data-doodle="underline">45% faster</span> than the old one.</li>
+            <li><b>MSRB rules engine.</b> My favorite part. I translated the COBOL business rules into a Drools engine that sorts every trade into processed, bypassed, rejected or deferred under the MSRB's regulatory rules.</li>
+            <li><b>Recon.</b> I built the app that proved the new system matched the old one. It pulled the mainframe's output for each table, compared it with ours, and flagged every mismatch so we could fix it and push each table toward a 100% match before cutting it over. It ran every morning on a schedule: the mainframe files landed around 3 or 4 AM, Recon ran, and a results email went out around 5 so the team could go through it at standup.</li>
             <li><b>SIR (Short Interest Ratio).</b> Owned the migration end to end with a sister team, both the backend services and the business-facing UI, on the same stack.</li>
-            <li><b>Recon.</b> A reconciliation job that checks that records between systems match. A cron schedule kicks off the match run every day and emails the results, so breaks get caught that morning instead of piling up.</li>
-            <li><b>Releases and production.</b> Ran the Friday release train with Jenkins and Docker, timed around market open and close, and handled QA and production issues for high-volume trade processing.</li>
+            <li><b>The UIs.</b> Users with the right permissions could move a trade from rejected or deferred to processed right in the app. When the business asked us to preload every trade on every screen, that wasn't realistic at our volume, so I sped up the lookups with in-memory hash maps instead and got most of the benefit.</li>
+            <li><b>Demos.</b> I demoed MSRB and SIR every week to the business team and senior management, and at quarterly demos where executives joined. Their feedback went straight into the backlog.</li>
+            <li><b>Releases and production.</b> Ran the Friday release train with Jenkins and Docker onto Kubernetes on EKS, timed around market open and close, and handled QA and production issues for high-volume trade processing.</li>
           </ul>
         </div>
         <aside class="margin-note">
-          <p class="before-after"><s>COBOL, mainframe, on-prem</s><br />Spring Boot, Drools, Angular, AWS</p>
+          <p class="before-after"><s>COBOL, mainframe, on-prem</s><br />Spring Boot, Drools, Angular, PostgreSQL, S3, Lambda, EKS</p>
           <p>I can't show screenshots of this one, but I'm happy to talk through it.</p>
         </aside>
       </div>
