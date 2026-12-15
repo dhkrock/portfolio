@@ -54,7 +54,8 @@
         I'm a full-stack engineer. I spent four years at
         <a class="tag tag--ink" href="#fidelity">Fidelity</a>
         taking trading systems that ran on COBOL and a mainframe and rebuilding them in Java,
-        Spring Boot and Angular on AWS. I owned those apps end to end, from the code to the
+        Spring Boot and Angular on AWS, where they ended up running 45% faster than the mainframe
+        version. I owned those apps end to end, from the code to the
         Jenkins pipelines and the Kubernetes clusters on EKS they ran on. I'm not tied to one stack,
         though. I learned Drools on the job at Fidelity and taught myself Luau to build a Roblox game,
         and I'm glad to learn whatever languages and tools a new team uses.
@@ -113,17 +114,17 @@
           <p>
             I spent four years on the systems behind Fidelity's municipal securities and short
             interest reporting. Most of it was taking apps that ran on COBOL and a mainframe,
-            rebuilding them in Java, Spring Boot and Angular on AWS, and then owning them in production.
+            rebuilding them in Java, Spring Boot and Angular on AWS, making them faster than the originals, and then owning them in production.
           </p>
           <ol class="work">
             <li><b>MSRB.</b> While we moved off the mainframe, every trade went through both the COBOL system and our new app. On the cloud side a trade lands in S3, which triggers a Lambda that hands it to our Spring Boot service. Results go to PostgreSQL for the Angular UI, and outputs and audit logs go back to S3.</li>
             <li><b>MSRB rules engine.</b> My favorite part. I translated the COBOL business rules into a Drools engine that sorts every trade into processed, bypassed, rejected or deferred under the MSRB's regulatory rules.</li>
+            <li><b>Beating the mainframe by 45%.</b> A rewrite usually has to fight just to match the system it replaces. Ours had to keep up with high-volume, business-critical trade processing, so we went after speed directly. Instead of processing trades one after another, we spread the work across multiple Kubernetes pods and threads running in parallel, and added caching so hot data didn't take a trip to the database on every trade. The result was runtime performance <span data-doodle="underline">45% better than the pre-migration benchmark</span>: the new cloud platform didn't just match the mainframe, it beat it.</li>
             <li><b>Recon.</b> I built the app that proved the new system matched the old one. It pulled the mainframe's output for each table, compared it with ours, and flagged every mismatch so we could fix it and push each table toward a 100% match before cutting it over. It ran every morning on a schedule: the mainframe files landed around 3 or 4 AM, Recon ran, and a results email went out around 5 so the team could go through it at standup.</li>
             <li><b>SIR (Short Interest Ratio).</b> Owned the migration end to end with a sister team, both the backend services and the business-facing UI, on the same stack.</li>
             <li><b>The UIs.</b> Users with the right permissions could move a trade from rejected or deferred to processed right in the app. When the business asked us to preload every trade on every screen, that wasn't realistic at our volume, so I sped up the lookups with in-memory hash maps instead and got most of the benefit.</li>
             <li><b>Demos.</b> I demoed MSRB and SIR every week to the business team and senior management, and at quarterly demos where executives joined. Their feedback went straight into the backlog.</li>
-            <li><b>Releases.</b> Ran the Friday release train with Jenkins and Docker onto Kubernetes on EKS, timed around market open and close.</li>
-            <li><b>Running it in production.</b> These were high-volume, business-critical trade-processing apps, and I supported them in production: resolving QA and production issues and shipping new features. I also split trade processing across multiple Kubernetes pods and threads so trades ran in parallel instead of one after another. That brought runtime performance to <span data-doodle="underline">45% better</span> than the pre-migration benchmark, so the new platform didn't just match the mainframe, it beat it.</li>
+            <li><b>Releases and production.</b> Ran the Friday release train with Jenkins and Docker onto Kubernetes on EKS, timed around market open and close. Between releases I kept these business-critical apps healthy in production, resolving QA and production issues and shipping new features.</li>
           </ol>
         </div>
         <aside class="side">
@@ -131,7 +132,7 @@
             <p class="ba__old">COBOL, mainframe, on-prem</p>
             <svg class="ba__arrow" viewBox="0 0 40 46" aria-hidden="true"><path d="M20 3 C 18 16, 22 28, 20 40" /><path d="M12 32 L 20 42 L 28 31" /></svg>
             <p class="ba__new">Spring Boot, Drools, Angular, PostgreSQL, S3, Lambda, EKS</p>
-            <p class="ba__stat"><b>45%</b> better runtime performance than the pre-migration benchmark</p>
+            <p class="ba__stat"><b>45%</b> faster than the mainframe benchmark, from parallel processing across pods and threads plus caching</p>
           </div>
           <dl class="jobs">
             <dt>2022 to 2026</dt><dd><b>Fidelity Investments</b><br />Full Stack Software Engineer</dd>

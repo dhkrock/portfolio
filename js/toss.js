@@ -20,7 +20,7 @@ const FACTS = [
   { r: 2, text: "Won the Appsmith Challenge with Task2Go, a pandemic-era gig marketplace." },
   { r: 3, text: "Moved a municipal-securities platform off COBOL mainframes and onto AWS." },
   { r: 3, text: "Made Wolfram's Top 25 with a restaurant matchmaker for two picky eaters." },
-  { r: 4, text: "Improved runtime performance 45% over the pre-migration benchmark on high-volume trade processing." },
+  { r: 4, text: "Made the new trade platform 45% faster than the mainframe benchmark with parallel pods, threads and caching." },
   { r: 4, text: "Wrote a pacing simulator so a free Magnet Toss player reaches Space in about a week." },
   { r: 5, text: "Built a whole Roblox game solo: 60 treasures, 2 worlds, 16k lines of tested Luau." },
 ];
