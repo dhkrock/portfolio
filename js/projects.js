@@ -17,7 +17,7 @@ export const projects = [
     status: "live",
     blurb: "A Roblox game where you throw a magnet as far as you can and it drags back treasure. I built the code, economy, events and store myself. More about it above.",
     stack: ["Luau", "Rojo", "Lune", "GitHub Actions"],
-    links: { more: "#magnet-toss" },
+    links: { repo: "https://github.com/dhkrock/magnet-toss", more: "#magnet-toss" },
   },
   {
     slug: "luau-playground",
