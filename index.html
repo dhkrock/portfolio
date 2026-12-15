@@ -123,7 +123,7 @@
             <li><b>The UIs.</b> Users with the right permissions could move a trade from rejected or deferred to processed right in the app. When the business asked us to preload every trade on every screen, that wasn't realistic at our volume, so I sped up the lookups with in-memory hash maps instead and got most of the benefit.</li>
             <li><b>Demos.</b> I demoed MSRB and SIR every week to the business team and senior management, and at quarterly demos where executives joined. Their feedback went straight into the backlog.</li>
             <li><b>Releases.</b> Ran the Friday release train with Jenkins and Docker onto Kubernetes on EKS, timed around market open and close.</li>
-            <li><b>Running it in production.</b> These were high-volume, business-critical trade-processing apps, and I supported them in production: resolving QA and production issues, shipping new features, and tuning how they ran. The result was runtime performance <span data-doodle="underline">45% better</span> than the pre-migration benchmark, so the new platform didn't just match the mainframe, it beat it.</li>
+            <li><b>Running it in production.</b> These were high-volume, business-critical trade-processing apps, and I supported them in production: resolving QA and production issues and shipping new features. I also split trade processing across multiple Kubernetes pods and threads so trades ran in parallel instead of one after another. That brought runtime performance to <span data-doodle="underline">45% better</span> than the pre-migration benchmark, so the new platform didn't just match the mainframe, it beat it.</li>
           </ol>
         </div>
         <aside class="side">
