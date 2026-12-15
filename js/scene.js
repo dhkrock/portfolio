@@ -117,9 +117,9 @@ const mug = hot("fidelity", "Four years at Fidelity", "#fidelity", `
     <path class="steam" d="M18 -8 c-8 -12 8 -18 0 -30 M38 -8 c-8 -12 8 -18 0 -30"/>
     <path class="mug" d="M0 0 h58 v62 a8 8 0 0 1 -8 8 h-42 a8 8 0 0 1 -8 -8z"/>
     <path class="mug-h" d="M58 14 c22 0 22 34 0 34"/>
-    <text class="mug-t" x="29" y="34" text-anchor="middle">COBOL</text>
-    <path class="mug-arrow" d="M29 40 v10 M24 45 l5 6 l5 -6"/>
-    <text class="mug-t" x="29" y="64" text-anchor="middle">JAVA</text>
+    <text class="mug-f" x="29" y="34" text-anchor="middle">Fidelity</text>
+    <path class="mug-band" d="M8 42 H50"/>
+    <text class="mug-t" x="29" y="58" text-anchor="middle">2022–26</text>
   </g>`, "Fidelity");
 
 // a blue cookie tin that has, of course, sewing supplies in it

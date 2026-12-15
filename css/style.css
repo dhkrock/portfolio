@@ -327,7 +327,9 @@ footer a { color: var(--grey); }
 .scene .mug { fill: var(--mug); stroke: var(--line); stroke-width: 3; }
 .scene .mug-h { fill: none; stroke: var(--line); stroke-width: 6; }
 .scene .mug-t { font: 700 11px var(--body); fill: #1b1a17; letter-spacing: .06em; }
-.scene .mug-arrow { stroke: #d7261e; stroke-width: 2; fill: none; }
+.scene .mug-f { font: 700 13px var(--body); fill: #368727; letter-spacing: -.01em; }
+.scene .mug-band { stroke: #368727; stroke-width: 3; }
+.scene .mug-t { font-size: 9px; fill: #555; }
 .scene .steam { stroke: var(--line); stroke-width: 2; fill: none; opacity: .35; }
 :root[data-theme="dark"] .scene .steam { stroke: #cfc8b8; }
 
