@@ -102,7 +102,7 @@ const luau = hot("luau-playground", "Luau Playground, an interpreter", "#p-luau-
     <path class="lap" d="M-30 122 H252 L240 140 H-18 Z"/>
   </g>`, "Luau Playground");
 
-const magnet = hot("magnet-toss", "Play Magnet Toss on Roblox", "https://www.roblox.com/games/108227229063180/Magnet-Toss", `
+const magnet = hot("magnet-toss", "Magnet Toss, a Roblox game", "#p-magnet-toss", `
   <g transform="translate(772 466)">
     <g transform="rotate(-28 40 30)">
       <path class="mag" d="M0 0 h26 v34 a14 14 0 0 0 28 0 v-34 h26 v34 a40 40 0 0 1 -80 0z"/>
@@ -110,7 +110,7 @@ const magnet = hot("magnet-toss", "Play Magnet Toss on Roblox", "https://www.rob
       <rect class="tip" x="54" y="0" width="26" height="14"/>
     </g>
     <path class="spark" d="M98 0 l6 -12 M108 10 l12 -4 M94 -10 l-2 -12"/>
-  </g>`, "Play Magnet Toss on Roblox");
+  </g>`, "Magnet Toss");
 
 const mug = hot("fidelity", "Four years at Fidelity", "#fidelity", `
   <g transform="translate(916 466)">
