@@ -66,7 +66,6 @@ document.getElementById("hack-list").innerHTML = hackathons.map((h) => `
     <span class="yr">${esc(h.year)}</span>
     <span class="nm"><b>${esc(h.title)}</b>${h.note ? `<small>${esc(h.note)}</small>` : ""}</span>
     <span class="what">${esc(h.blurb)}<small>${(h.stack || []).map(esc).join(", ")}</small></span>
-    <span class="ln">${h.repo ? `<a href="${esc(h.repo)}" target="_blank" rel="noopener">code</a>` : ""}</span>
   </li>`).join("");
 
 // red pen marks, drawn fresh on every load so they're never quite the same twice
