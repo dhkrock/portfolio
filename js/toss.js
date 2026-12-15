@@ -35,7 +35,7 @@ const ZONES = [
 
 const STORE_KEY = "dk-toss-found";
 
-export function initToss({ canvas, onFind, onThrow }) {
+export function initToss({ canvas, onFind, onThrow, isDark = () => false }) {
   const ctx = canvas.getContext("2d");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let W = 0, H = 0, dpr = 1;
@@ -44,6 +44,7 @@ export function initToss({ canvas, onFind, onThrow }) {
   let particles = [];
   let found = new Set();
   try { found = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || "[]")); } catch {}
+  const stars = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random() * 0.6, s: Math.random() < 0.2 ? 2 : 1, p: Math.random() * 6 }));
   const clouds = Array.from({ length: 4 }, (_, i) => ({ x: Math.random(), y: 0.12 + Math.random() * 0.22, s: 0.7 + Math.random() * 0.6, v: 0.004 + i * 0.002 }));
 
   function resize() {
@@ -130,9 +131,22 @@ export function initToss({ canvas, onFind, onThrow }) {
 
   // ---------- drawing ----------
   function drawSky(t) {
+    const night = isDark();
     const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, "#7cc3ff"); g.addColorStop(1, "#d9f0ff");
+    if (night) { g.addColorStop(0, "#0b1530"); g.addColorStop(1, "#24375e"); }
+    else { g.addColorStop(0, "#7cc3ff"); g.addColorStop(1, "#d9f0ff"); }
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    if (night) {
+      for (const st of stars) {
+        ctx.globalAlpha = 0.5 + 0.5 * Math.sin(t / 600 + st.p);
+        ctx.fillStyle = "#fff"; ctx.fillRect(st.x * W, st.y * H, st.s, st.s);
+      }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "#f4efd9"; ctx.beginPath(); ctx.arc(W * 0.88, H * 0.16, 16, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#0e1a38"; ctx.beginPath(); ctx.arc(W * 0.88 + 7, H * 0.16 - 4, 14, 0, Math.PI * 2); ctx.fill();
+      for (const c of clouds) { if (!reduce) c.x = (c.x + c.v / 60) % 1.2; }
+      return;
+    }
     // sun rays
     ctx.save(); ctx.globalAlpha = 0.08; ctx.translate(W * 0.88, H * 0.1);
     ctx.rotate(t * 0.00005);

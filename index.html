@@ -4,50 +4,66 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Daniel Kim</title>
-  <meta name="description" content="Daniel Kim. Full-stack engineer. Four years moving Fidelity trading systems off the mainframe, and a Roblox game about throwing magnets." />
+  <meta name="description" content="Daniel Kim, full-stack engineer. Four years moving Fidelity trading systems off the mainframe, plus a Roblox game, an interpreter, a puzzle game, a realtime whiteboard and a sports guide." />
   <meta property="og:title" content="Daniel Kim" />
-  <meta property="og:description" content="Full-stack engineer. Ex-Fidelity. Made a Roblox game about throwing magnets." />
-  <meta property="og:image" content="assets/magnet-toss/mythic.webp" />
+  <meta property="og:description" content="Full-stack engineer. Java, Spring Boot, Angular, AWS. Builds games and tools on the side." />
+  <meta property="og:image" content="assets/projects/magnet-toss.webp" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    // pick the theme before anything paints: saved choice, else the system setting
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("dk-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M16 10v24a16 16 0 0 0 32 0V10h-11v24a5 5 0 0 1-10 0V10z' fill='%23d7261e' stroke='%23111' stroke-width='3'/></svg>" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <header class="top">
     <a href="./" class="name">Daniel Kim</a>
     <nav>
-      <a href="#magnet-toss">magnet toss</a>
-      <a href="#fidelity">fidelity</a>
-      <a href="#projects">projects</a>
-      <a href="#contact">contact</a>
+      <a href="#projects">Projects</a>
+      <a href="#fidelity">Fidelity</a>
+      <a href="#contact">Contact</a>
     </nav>
     <span class="clock" id="clock">Jim Thorpe, PA</span>
+    <button type="button" class="theme" id="theme" aria-label="Switch to dark mode">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
   </header>
 
   <main>
     <section class="intro">
       <h1>Hi, I'm Daniel.</h1>
-      <p>
-        I spent four years at Fidelity taking trading systems that ran on COBOL and a
-        mainframe and rebuilding them in Java, Spring Boot and Angular on AWS. I owned
-        those apps end to end, from the code to the Jenkins pipelines and the Kubernetes
-        clusters on EKS they ran on, and while I was there that work got all of my attention.
+      <p class="lede">
+        I'm a full-stack engineer. I spent four years at
+        <span class="tag tag--ink">Fidelity</span>
+        taking trading systems that ran on COBOL and a mainframe and rebuilding them in Java,
+        Spring Boot and Angular on AWS. I owned those apps end to end, from the code to the
+        Jenkins pipelines and the Kubernetes clusters on EKS they ran on.
       </p>
-      <p>
+      <p class="lede">
         After my role there ended in July, I finally had time for <span data-doodle="circle">my own projects</span>:
-        <a href="#magnet-toss">Magnet Toss</a>, <a href="#p-luau-playground">Luau Playground</a>,
-        <a href="#p-orbit">Orbit</a>, <a href="#p-sketchroom">Sketchroom</a> and <a href="#p-slate">slate</a>.
+        <span id="intro-projects"></span>
       </p>
-      <p>
-        Right now I'm staying with my grandparents in Jim Thorpe, Pennsylvania
-        (the town, not the athlete) while I look for my next full-stack job. It's
-        temporary, so I can move anywhere for the right team. If you're hiring, <a href="#contact">say hi</a>.
+      <p class="lede">
+        Right now I'm staying with my grandparents in Jim Thorpe, Pennsylvania (the town, not the
+        athlete) while I look for my next full-stack job. It's temporary, so I can move anywhere
+        for the right team. If you're hiring, <a href="#contact">say hi</a>.
       </p>
     </section>
 
     <section class="toy" aria-label="Mini game">
       <p class="toy__note">
-        <span>a tiny version of the game. hold <kbd>space</kbd> (or press and hold), then let go</span>
+        <span>a tiny version of Magnet Toss. hold <kbd>space</kbd> (or press and hold), then let go</span>
         <svg class="doodle-arrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M4 8 C 30 4, 70 6, 96 40" /><path d="M84 38 L 97 42 L 99 28" /></svg>
       </p>
       <div class="toy__frame">
@@ -64,41 +80,13 @@
       </p>
     </section>
 
-    <section id="magnet-toss" class="block">
-      <h2>Magnet Toss <small>Roblox, 2026, just me</small></h2>
-      <div class="shots" id="shots" tabindex="0" aria-label="Screenshots, scroll sideways">
-        <figure><img src="assets/magnet-toss/mythic.webp" alt="Key art: a player throws a magnet over five zones and pulls back a Mythic treasure." width="1600" height="900" loading="lazy" /><figcaption>the first piece of key art</figcaption></figure>
-        <figure><img src="assets/magnet-toss/black-hole.webp" alt="The Black Hole zone in the Space world." width="1600" height="900" loading="lazy" /><figcaption>Space opens once you can throw 3,000 m</figcaption></figure>
-        <figure><img src="assets/magnet-toss/rainbow.webp" alt="A Rainbow variant treasure." width="1600" height="900" loading="lazy" /><figcaption>Rainbow variants are 1 in 1,000</figcaption></figure>
-        <figure><img src="assets/magnet-toss/winter.webp" alt="The Winter Event." width="1600" height="900" loading="lazy" /><figcaption>winter event, runs until Jan 4</figcaption></figure>
-        <figure><img src="assets/magnet-toss/how-far.webp" alt="How far can you throw?" width="1600" height="900" loading="lazy" /><figcaption>one of the ads</figcaption></figure>
-      </div>
-      <div class="cols">
-        <div>
-          <p>
-            You throw a magnet as far as you can, and it drags back a treasure from whatever
-            zone it lands in. Most of it is junk. Sometimes it's a Mythic. Your best finds go
-            on a shelf and earn cash, and the cash buys better magnets so you can throw farther.
-          </p>
-          <p>
-            I did all of it myself: the code, the economy, the events, the store and the
-            store icons. There are 60 treasures across 10 zones and two worlds, and it's
-            about 16,000 lines of Luau.
-          </p>
-          <p>A few things I'm happy with:</p>
-          <ul>
-            <li>The server decides every throw. The client only says how full the meter was, so there isn't much to cheat with.</li>
-            <li>The game rules (loot rolls, income, quests, offline earnings, storms) are plain functions with unit tests that run in GitHub Actions on every push.</li>
-            <li>The code lives in Git and syncs into Studio with Rojo, instead of living inside a place file.</li>
-            <li>I wrote a little simulator to pace the economy. A free player who plays 45 minutes a day gets to Space in about a week and the Black Hole in about a month.</li>
-            <li>Storms hit every server at once on the hour and half hour, and a new limited event is mostly a config file.</li>
-          </ul>
-        </div>
-        <aside class="margin-note">
-          <img src="assets/magnet-toss/icon.webp" alt="Magnet Toss icon" width="120" height="120" loading="lazy" />
-          <p>Luau, Rojo, Lune, Selene, StyLua, GitHub Actions, and a Node script that renders the store icons.</p>
-        </aside>
-      </div>
+    <section id="projects" class="block">
+      <h2>Projects</h2>
+      <p class="sub">Things I've built on my own time. Every one of them runs, so go poke at them.</p>
+      <div id="project-list"></div>
+
+      <h3 class="small-head">Older hackathon builds</h3>
+      <ul class="hacks" id="hack-list"></ul>
     </section>
 
     <section id="fidelity" class="block">
@@ -109,11 +97,8 @@
             I spent four years on the systems behind Fidelity's municipal securities and short
             interest reporting. Most of it was taking apps that ran on COBOL and a mainframe,
             rebuilding them in Java, Spring Boot and Angular on AWS, and then owning them in production.
-            Both big migrations use MVC with one central controller, which made decades of business
-            rules a lot easier to follow.
           </p>
-          <p>What I worked on, roughly in order:</p>
-          <ul>
+          <ol class="work">
             <li><b>MSRB.</b> While we moved off the mainframe, every trade went through both the COBOL system and our new app. On the cloud side a trade lands in S3, which triggers a Lambda that hands it to our Spring Boot service. Results go to PostgreSQL for the Angular UI, and outputs and audit logs go back to S3. The new version is <span data-doodle="underline">45% faster</span> than the old one.</li>
             <li><b>MSRB rules engine.</b> My favorite part. I translated the COBOL business rules into a Drools engine that sorts every trade into processed, bypassed, rejected or deferred under the MSRB's regulatory rules.</li>
             <li><b>Recon.</b> I built the app that proved the new system matched the old one. It pulled the mainframe's output for each table, compared it with ours, and flagged every mismatch so we could fix it and push each table toward a 100% match before cutting it over. It ran every morning on a schedule: the mainframe files landed around 3 or 4 AM, Recon ran, and a results email went out around 5 so the team could go through it at standup.</li>
@@ -121,59 +106,63 @@
             <li><b>The UIs.</b> Users with the right permissions could move a trade from rejected or deferred to processed right in the app. When the business asked us to preload every trade on every screen, that wasn't realistic at our volume, so I sped up the lookups with in-memory hash maps instead and got most of the benefit.</li>
             <li><b>Demos.</b> I demoed MSRB and SIR every week to the business team and senior management, and at quarterly demos where executives joined. Their feedback went straight into the backlog.</li>
             <li><b>Releases and production.</b> Ran the Friday release train with Jenkins and Docker onto Kubernetes on EKS, timed around market open and close, and handled QA and production issues for high-volume trade processing.</li>
-          </ul>
+          </ol>
         </div>
-        <aside class="margin-note">
-          <p class="before-after"><s>COBOL, mainframe, on-prem</s><br />Spring Boot, Drools, Angular, PostgreSQL, S3, Lambda, EKS</p>
-          <p>I can't show screenshots of this one, but I'm happy to talk through it.</p>
+        <aside class="side">
+          <div class="ba">
+            <p class="ba__old">COBOL, mainframe, on-prem</p>
+            <svg class="ba__arrow" viewBox="0 0 40 46" aria-hidden="true"><path d="M20 3 C 18 16, 22 28, 20 40" /><path d="M12 32 L 20 42 L 28 31" /></svg>
+            <p class="ba__new">Spring Boot, Drools, Angular, PostgreSQL, S3, Lambda, EKS</p>
+          </div>
+          <dl class="jobs">
+            <dt>2022 to 2026</dt><dd><b>Fidelity Investments</b><br />Full Stack Software Engineer</dd>
+            <dt>2021 to 2022</dt><dd><b>Boston University</b><br />IT Technician</dd>
+            <dt>2018 to 2022</dt><dd><b>Boston University</b><br />B.S. Computer Science</dd>
+          </dl>
         </aside>
       </div>
     </section>
 
-    <section id="projects" class="block">
-      <h2>Projects</h2>
-      <p class="sub">Everything I've built on my own time, plus a few hackathon builds.</p>
-      <table class="projects">
-        <tbody id="project-rows"></tbody>
-      </table>
-    </section>
-
-    <section id="work" class="block">
-      <h2>Work</h2>
-      <dl class="jobs">
-        <dt>2022 to 2026</dt>
-        <dd><b>Fidelity Investments</b>, Full Stack Software Engineer. Boston, then Westlake, TX.</dd>
-        <dt>2021 to 2022</dt>
-        <dd><b>Boston University</b>, IT Technician. Fixed a lot of laptops and trained the new hires.</dd>
-        <dt>2018 to 2022</dt>
-        <dd><b>Boston University</b>, B.S. in Computer Science.</dd>
-      </dl>
-      <p class="sub">
-        I like owning an app end to end: the design, the backend and front end, the pipeline that
-        ships it, and the pager when it breaks. Day to day that's Java, Spring Boot and Angular, with
-        Jenkins and Docker for builds and releases, and Kubernetes on AWS EKS to run it. I also use
-        MySQL, MongoDB and Redis, and I've worked with React, Node, Flask and Python, plus Luau for the game.
-      </p>
-      <p class="sub">
-        I'm also comfortable working with AI tools. At Fidelity I used GitHub Copilot every day,
-        and on my newer projects I have AI review my code before it ships. I treat it like a fast
-        pair programmer: it speeds things up, and I still own the design and check everything it writes.
-      </p>
+    <section class="block toolbox">
+      <h2>How I work</h2>
+      <div class="cols">
+        <div>
+          <p>
+            I like owning an app end to end: the design, the backend and front end, the pipeline that
+            ships it, and the pager when it breaks. Day to day that's Java, Spring Boot and Angular, with
+            Jenkins and Docker for builds and releases and Kubernetes on AWS EKS to run it.
+          </p>
+          <p>
+            I'm also comfortable working with AI tools. At Fidelity I used GitHub Copilot every day,
+            and on my newer projects I have AI review my code before it ships. I treat it like a fast
+            pair programmer: it speeds things up, and I still own the design and check everything it writes.
+          </p>
+        </div>
+        <ul class="kit">
+          <li><span>Backend</span>Java, Spring Boot, Drools, Node.js, Flask, REST</li>
+          <li><span>Front end</span>Angular, React, TypeScript, HTML, CSS</li>
+          <li><span>Cloud and ops</span>AWS (EKS, S3, Lambda), Kubernetes, Docker, Jenkins</li>
+          <li><span>Data</span>PostgreSQL, MySQL, MongoDB, Redis</li>
+          <li><span>Also</span>Python, C, Luau, Git</li>
+        </ul>
+      </div>
     </section>
 
     <section id="contact" class="block contact">
-      <h2>Contact</h2>
-      <p>
-        Email is best: <a href="mailto:dhkrock@outlook.com">dhkrock@outlook.com</a>
+      <h2>Say hi</h2>
+      <p class="big">
+        The best way to reach me is email:
+        <a href="mailto:dhkrock@outlook.com">dhkrock@outlook.com</a>
         <button type="button" id="copy-email" data-email="dhkrock@outlook.com">copy</button>
       </p>
-      <p>I can relocate anywhere, and I'm happy to work remote too.</p>
-      <p>I'm also on <a href="https://www.linkedin.com/in/dhkrock" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://github.com/dhkrock" target="_blank" rel="noopener">GitHub</a>.</p>
+      <p>I can relocate anywhere, and I'm happy to work remote too. I'm also on <a href="https://www.linkedin.com/in/dhkrock" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://github.com/dhkrock" target="_blank" rel="noopener">GitHub</a>.</p>
     </section>
   </main>
 
   <footer>
-    <p>Made by hand at my grandparents' kitchen table in Jim Thorpe, PA. Last updated December 2026. You've thrown the magnet <span id="throw-count">0 times</span>.</p>
+    <span>© <span id="year">2026</span> Daniel Kim</span>
+    <span>You've thrown the magnet <span id="throw-count">0 times</span>.</span>
+    <a href="#top" onclick="scrollTo({top:0,behavior:'smooth'});return false;">Back to top</a>
   </footer>
 
   <script type="module" src="js/main.js"></script>
