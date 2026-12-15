@@ -116,13 +116,14 @@
             rebuilding them in Java, Spring Boot and Angular on AWS, and then owning them in production.
           </p>
           <ol class="work">
-            <li><b>MSRB.</b> While we moved off the mainframe, every trade went through both the COBOL system and our new app. On the cloud side a trade lands in S3, which triggers a Lambda that hands it to our Spring Boot service. Results go to PostgreSQL for the Angular UI, and outputs and audit logs go back to S3. The new version is <span data-doodle="underline">45% faster</span> than the old one.</li>
+            <li><b>MSRB.</b> While we moved off the mainframe, every trade went through both the COBOL system and our new app. On the cloud side a trade lands in S3, which triggers a Lambda that hands it to our Spring Boot service. Results go to PostgreSQL for the Angular UI, and outputs and audit logs go back to S3.</li>
             <li><b>MSRB rules engine.</b> My favorite part. I translated the COBOL business rules into a Drools engine that sorts every trade into processed, bypassed, rejected or deferred under the MSRB's regulatory rules.</li>
             <li><b>Recon.</b> I built the app that proved the new system matched the old one. It pulled the mainframe's output for each table, compared it with ours, and flagged every mismatch so we could fix it and push each table toward a 100% match before cutting it over. It ran every morning on a schedule: the mainframe files landed around 3 or 4 AM, Recon ran, and a results email went out around 5 so the team could go through it at standup.</li>
             <li><b>SIR (Short Interest Ratio).</b> Owned the migration end to end with a sister team, both the backend services and the business-facing UI, on the same stack.</li>
             <li><b>The UIs.</b> Users with the right permissions could move a trade from rejected or deferred to processed right in the app. When the business asked us to preload every trade on every screen, that wasn't realistic at our volume, so I sped up the lookups with in-memory hash maps instead and got most of the benefit.</li>
             <li><b>Demos.</b> I demoed MSRB and SIR every week to the business team and senior management, and at quarterly demos where executives joined. Their feedback went straight into the backlog.</li>
-            <li><b>Releases and production.</b> Ran the Friday release train with Jenkins and Docker onto Kubernetes on EKS, timed around market open and close, and handled QA and production issues for high-volume trade processing.</li>
+            <li><b>Releases.</b> Ran the Friday release train with Jenkins and Docker onto Kubernetes on EKS, timed around market open and close.</li>
+            <li><b>Running it in production.</b> These were high-volume, business-critical trade-processing apps, and I supported them in production: resolving QA and production issues, shipping new features, and tuning how they ran. The result was runtime performance <span data-doodle="underline">45% better</span> than the pre-migration benchmark, so the new platform didn't just match the mainframe, it beat it.</li>
           </ol>
         </div>
         <aside class="side">
@@ -130,6 +131,7 @@
             <p class="ba__old">COBOL, mainframe, on-prem</p>
             <svg class="ba__arrow" viewBox="0 0 40 46" aria-hidden="true"><path d="M20 3 C 18 16, 22 28, 20 40" /><path d="M12 32 L 20 42 L 28 31" /></svg>
             <p class="ba__new">Spring Boot, Drools, Angular, PostgreSQL, S3, Lambda, EKS</p>
+            <p class="ba__stat"><b>45%</b> better runtime performance than the pre-migration benchmark</p>
           </div>
           <dl class="jobs">
             <dt>2022 to 2026</dt><dd><b>Fidelity Investments</b><br />Full Stack Software Engineer</dd>
