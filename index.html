@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Daniel Kim · Portfolio</title>
-  <meta name="description" content="Daniel Kim, full-stack engineer. Four years moving Fidelity trading systems off the mainframe, plus a Roblox game, an interpreter, a puzzle game, a realtime whiteboard and a sports guide." />
+  <meta name="description" content="Daniel Kim, full-stack engineer. Four years moving Fidelity trading systems off the mainframe, plus a Java ledger service, a reconciliation tool, a Roblox game, a realtime whiteboard, an interpreter, a sports guide and a puzzle game." />
   <meta property="og:title" content="Daniel Kim · Portfolio" />
   <meta property="og:description" content="Full-stack engineer. Java, Spring Boot, Angular, AWS. Builds games and tools on the side." />
   <meta property="og:image" content="assets/projects/magnet-toss.webp" />
@@ -95,11 +95,13 @@
       <p class="sub">Things I've built on my own time. Every one of them runs, so go poke at them.</p>
       <div id="project-list"><noscript>
         <ul class="nojs">
+          <li><b>ledgerd</b>, a double-entry ledger service in Java and Spring Boot. <a href="https://dhkrock.github.io/ledgerd/">Read the docs</a></li>
+          <li><b>tally</b>, a reconciliation tool that runs in the browser. <a href="https://dhkrock.github.io/tally/">Try it</a></li>
           <li><b>Magnet Toss</b>, a Roblox game. <a href="https://www.roblox.com/games/108227229063180/Magnet-Toss">Play on Roblox</a></li>
-          <li><b>Luau Playground</b>, a Luau interpreter in the browser. <a href="https://dhkrock.github.io/luau-playground/">Try it</a></li>
-          <li><b>Orbit</b>, a gravity-slingshot puzzle game. <a href="https://dhkrock.github.io/orbit/">Try it</a></li>
           <li><b>Sketchroom</b>, a shared realtime whiteboard. <a href="https://dhkrock.github.io/sketchroom/">Try it</a></li>
+          <li><b>Luau Playground</b>, a Luau interpreter in the browser. <a href="https://dhkrock.github.io/luau-playground/">Try it</a></li>
           <li><b>slate</b>, which games are on which channel. <a href="https://dhkrock.github.io/slate/">Try it</a></li>
+          <li><b>Orbit</b>, a gravity-slingshot puzzle game. <a href="https://dhkrock.github.io/orbit/">Try it</a></li>
         </ul>
       </noscript></div>
 
@@ -119,12 +121,12 @@
           <ol class="work">
             <li><b>MSRB.</b> While we moved off the mainframe, every trade went through both the COBOL system and our new app. On the cloud side a trade lands in S3, which triggers a Lambda that hands it to our Spring Boot service. Results go to PostgreSQL for the Angular UI, and outputs and audit logs go back to S3.</li>
             <li><b>MSRB rules engine.</b> My favorite part. I translated the COBOL business rules into a Drools engine that sorts every trade into processed, bypassed, rejected or deferred under the MSRB's regulatory rules.</li>
-            <li><b>Beating the mainframe by 45%.</b> A rewrite usually has to fight just to match the system it replaces. Ours had to keep up with high-volume, business-critical trade processing, so we went after speed directly. Instead of processing trades one after another, we spread the work across multiple Kubernetes pods and threads running in parallel, and added caching so hot data didn't take a trip to the database on every trade. The result was runtime performance <span data-doodle="underline">45% better than the pre-migration benchmark</span>: the new cloud platform didn't just match the mainframe, it beat it.</li>
+            <li><b>Beating the mainframe by 45%.</b> A rewrite usually has to fight just to match the system it replaces. Ours had to keep up with high-volume, business-critical trade processing, so we went after speed directly. Instead of processing trades one after another, we spread the work across multiple Kubernetes pods and threads running in parallel, and added caching so hot data didn't take a trip to the database on every trade. The result was runtime performance <span data-doodle="underline">45% better</span> than the pre-migration benchmark: the new cloud platform didn't just match the mainframe, it beat it.</li>
             <li><b>Recon.</b> I built the app that proved the new system matched the old one. It pulled the mainframe's output for each table, compared it with ours, and flagged every mismatch so we could fix it and push each table toward a 100% match before cutting it over. It ran every morning on a schedule: the mainframe files landed around 3 or 4 AM, Recon ran, and a results email went out around 5 so the team could go through it at standup.</li>
             <li><b>SIR (Short Interest Ratio).</b> Owned the migration end to end with a sister team, both the backend services and the business-facing UI, on the same stack.</li>
             <li><b>The UIs.</b> Users with the right permissions could move a trade from rejected or deferred to processed right in the app. When the business asked us to preload every trade on every screen, that wasn't realistic at our volume, so I sped up the lookups with in-memory hash maps instead and got most of the benefit.</li>
             <li><b>Demos.</b> I demoed MSRB and SIR every week to the business team and senior management, and at quarterly demos where executives joined. Their feedback went straight into the backlog.</li>
-            <li><b>Releases and production.</b> Ran the Friday release train with Jenkins and Docker onto Kubernetes on EKS, timed around market open and close. Between releases I kept these business-critical apps healthy in production, resolving QA and production issues and shipping new features.</li>
+            <li><b>DevOps, from commit to production.</b> I owned the whole path for my apps. I wrote and maintained their Jenkins CI/CD pipelines, creating, changing and retiring them as the apps changed, and ran the weekly releases that shipped our Docker containers to Kubernetes on AWS EKS outside market hours, on infrastructure the team managed with Terraform. In production I worked hands-on with the pods through kubectl and kconnect and scaled them up and down with the workload, and I set up the Datadog monitoring and alerts for the apps I owned. Between releases I resolved QA and production issues and kept shipping new features.</li>
           </ol>
         </div>
         <aside class="side">
@@ -150,7 +152,9 @@
           <p>
             I like owning an app end to end: the design, the backend and front end, the pipeline that
             ships it, and the pager when it breaks. Day to day that's Java, Spring Boot and Angular, with
-            Jenkins and Docker for builds and releases and Kubernetes on AWS EKS to run it.
+            Jenkins pipelines and Docker for builds and releases, Kubernetes on AWS EKS to run it,
+            Terraform for the infrastructure and Datadog to tell me when something's wrong. I'm as
+            comfortable scaling pods in production as I am writing the feature that runs in them.
           </p>
           <p>
             I'm also comfortable working with AI tools. At Fidelity I used GitHub Copilot every day,
@@ -161,7 +165,7 @@
         <ul class="kit">
           <li><span>Backend</span>Java, Spring Boot, Drools, Node.js, Flask, REST</li>
           <li><span>Front end</span>Angular, React, TypeScript, HTML, CSS</li>
-          <li><span>Cloud and ops</span>AWS (EKS, S3, Lambda), Kubernetes, Docker, Jenkins</li>
+          <li><span>DevOps and cloud</span>AWS (EKS, S3, Lambda), Kubernetes, kubectl, kconnect, Docker, Jenkins CI/CD, Terraform, Datadog, GitHub Actions, Cloudflare Workers</li>
           <li><span>Data</span>PostgreSQL, MySQL, MongoDB, Redis</li>
           <li><span>Also</span>Python, C, Luau, Git</li>
         </ul>

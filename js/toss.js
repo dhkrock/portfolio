@@ -14,7 +14,7 @@ const FACTS = [
   { r: 0, text: "Lives in Jim Thorpe, PA, a mountain town that calls itself the Switzerland of America." },
   { r: 0, text: "Boston University, B.S. Computer Science, class of 2022." },
   { r: 0, text: "Started in IT support at BU, then trained the next round of new hires." },
-  { r: 1, text: "Ran a Friday release train with Jenkins and Docker, landing before market open or after the close." },
+  { r: 1, text: "Wrote the Jenkins pipelines and ran the weekly releases to Kubernetes on EKS, always outside market hours." },
   { r: 1, text: "Writes Angular by day and Luau by night, and doesn't mix up the semicolons. Mostly." },
   { r: 2, text: "Built a Drools rules engine that enforces MSRB regulatory rules, plus the UI to review its calls." },
   { r: 2, text: "Won the Appsmith Challenge with Task2Go, a pandemic-era gig marketplace." },

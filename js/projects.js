@@ -1,4 +1,4 @@
-// Projects, rendered by main.js. Order here is the order on the page.
+// Projects, rendered by main.js. Page order is set by ORDER at the bottom.
 // Fields:
 //   slug, title, year, kind   short label like "Roblox game"
 //   blurb    one or two plain sentences
@@ -9,6 +9,40 @@
 //   links    { live, repo } (both optional)
 
 export const projects = [
+  {
+    slug: "ledgerd",
+    title: "ledgerd",
+    year: "2026",
+    kind: "Java service",
+    blurb: "A double-entry ledger service in Java and Spring Boot: accounts, deposits, transfers, reversals and signed webhooks. Moving money has two hard parts, retries and races, and most of the code exists to get those right.",
+    points: [
+      "A retried transfer never moves money twice: idempotency keys are stored in the same transaction as the postings",
+      "Accounts are locked in a fixed order, so two transfers on the same account can't both see the old balance or deadlock",
+      "Webhooks go through an outbox with HMAC signatures, backoff and a dead-letter queue, and an audit endpoint recomputes every balance",
+      "51 tests against a real PostgreSQL. A load test held 1,608 requests a second with a p99 of 81 ms and no double payments",
+    ],
+    stack: ["Java 21", "Spring Boot", "PostgreSQL", "Docker"],
+    media: "assets/projects/ledgerd.webp",
+    panel: "#1f3f8f",
+    links: { live: "https://dhkrock.github.io/ledgerd/", liveLabel: "Read the docs", repo: "https://github.com/dhkrock/ledgerd" },
+  },
+  {
+    slug: "tally",
+    title: "tally",
+    year: "2026",
+    kind: "Reconciliation tool",
+    blurb: "Drop in two exports of what should be the same data and tally lines them up by key and shows every row that doesn't agree. It's an open, from-scratch take on the kind of daily reconciliation I ran at Fidelity, and it all runs in the browser.",
+    points: [
+      "Knows real exports: 12.00- (mainframe), (12.00) and -12 are the same number, and so are three date formats",
+      "Sorts every row into matched, values differ, only in left, only in right or duplicate key, with control totals",
+      "Reconciles a million rows in a few seconds by splitting the keys across every CPU core, off the main thread",
+      "Also ships as a command-line tool that exits with an error when the books don't balance",
+    ],
+    stack: ["TypeScript", "Web Workers", "Node.js", "Vite"],
+    media: "assets/projects/tally.webp",
+    panel: "#e6e1d6",
+    links: { live: "https://dhkrock.github.io/tally/", repo: "https://github.com/dhkrock/tally" },
+  },
   {
     slug: "magnet-toss",
     title: "Magnet Toss",
@@ -118,3 +152,7 @@ export const hackathons = [
     repo: "https://github.com/bsitenga/spotify-playlist-generator-backend",
   },
 ];
+
+// Most important first, same order as the resume.
+const ORDER = ["ledgerd", "tally", "magnet-toss", "sketchroom", "luau-playground", "slate", "orbit"];
+projects.sort((a, b) => ORDER.indexOf(a.slug) - ORDER.indexOf(b.slug));

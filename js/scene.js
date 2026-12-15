@@ -88,7 +88,7 @@ const slate = hot("slate", "slate, a TV guide for sports", "#p-slate", `
   </g>`, "slate");
 
 const luau = hot("luau-playground", "Luau Playground, an interpreter", "#p-luau-playground", `
-  <g transform="translate(150 396)">
+  <g transform="translate(172 396)">
     <path class="lap" d="M6 0 H210 L222 122 H-6 Z"/>
     <rect class="lap-screen" x="18" y="12" width="182" height="98" rx="2"/>
     <g class="code">
@@ -121,6 +121,28 @@ const mug = hot("fidelity", "Four years at Fidelity", "#fidelity", `
     <path class="mug-band" d="M8 42 H50"/>
     <text class="mug-t" x="29" y="58" text-anchor="middle">2022–26</text>
   </g>`, "Fidelity");
+
+// a fat green ledger book, lying on the desk
+const ledger = hot("ledgerd", "ledgerd, a Java ledger service", "#p-ledgerd", `
+  <g transform="translate(18 486)">
+    <rect class="pages" x="6" y="14" width="104" height="30" rx="2"/>
+    <path class="page-lines" d="M10 22 H106 M10 28 H106 M10 34 H106 M10 40 H106"/>
+    <path class="ledger" d="M0 10 h112 a4 4 0 0 1 4 4 v2 h-116 z"/>
+    <path class="ledger" d="M0 44 h116 v6 h-116 z"/>
+    <rect class="ledger" x="-4" y="8" width="14" height="44" rx="3"/>
+    <rect class="ledger-label" x="36" y="-2" width="44" height="14" rx="1" transform="rotate(-3 58 5)"/>
+    <text class="ledger-t" x="58" y="9" text-anchor="middle" transform="rotate(-3 58 5)">LEDGER</text>
+  </g>`, "ledgerd");
+
+// tractor-feed printout spilling over the front of the desk
+const printout = hot("tally", "tally, a reconciliation tool", "#p-tally", `
+  <g transform="translate(330 528)">
+    <path class="paper" d="M0 0 H96 V20 C 98 40, 94 70, 96 104 H0 C 2 70, -2 40, 0 20 Z"/>
+    <g class="holes">${[8, 24, 40, 56, 72, 88].map((y) => `<circle cx="7" cy="${y}" r="2.4"/><circle cx="89" cy="${y}" r="2.4"/>`).join("")}</g>
+    <path class="print" d="M18 14 H60 M18 26 H78 M18 38 H70 M18 50 H78 M18 62 H54"/>
+    <path class="print-dots" d="M62 26 H76 M60 38 H68 M60 50 H76"/>
+    <g transform="rotate(-12 54 84)"><rect class="stamp" x="24" y="74" width="62" height="18"/><text class="stamp-t" x="55" y="87" text-anchor="middle">OUT OF BAL.</text></g>
+  </g>`, "tally");
 
 // a blue cookie tin that has, of course, sewing supplies in it
 const tin = `
@@ -163,6 +185,8 @@ export function sceneSVG() {
       ${lamp}
       ${slate}
       ${luau}
+      ${ledger}
+      ${printout}
       ${magnet}
       ${mug}
       ${tin}

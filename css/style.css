@@ -374,3 +374,16 @@ footer a { color: var(--grey); }
 
 .ba__stat { margin: 14px 0 0; padding-top: 12px; border-top: 1px dashed var(--rule); font-size: 15px; line-height: 1.4; color: var(--grey); }
 .ba__stat b { display: block; font: 44px/1 var(--display); color: var(--pen); margin-bottom: 4px; }
+
+.scene .ledger { fill: #2f5d3a; stroke: var(--line); stroke-width: 3; }
+.scene .pages { fill: #f4efe2; stroke: var(--line); stroke-width: 2; }
+.scene .page-lines { stroke: #c9b98f; stroke-width: 1.5; }
+.scene .ledger-label { fill: #e9dcb4; stroke: var(--line); stroke-width: 1.5; }
+.scene .ledger-t { font: 700 9px var(--body); fill: #2a241c; letter-spacing: .12em; }
+.scene .paper { fill: #fbf8ef; stroke: var(--line); stroke-width: 2.5; }
+.scene .holes circle { fill: none; stroke: #b9b2a2; stroke-width: 1.4; }
+.scene .print { stroke: #3b3833; stroke-width: 3; }
+.scene .print-dots { stroke: #9a948a; stroke-width: 2; stroke-dasharray: 1 3; }
+.scene .stamp { fill: none; stroke: #c9453a; stroke-width: 2.5; }
+.scene .stamp-t { font: 700 9px var(--body); fill: #c9453a; letter-spacing: .06em; }
+:root[data-theme="dark"] .scene .pages, :root[data-theme="dark"] .scene .paper { fill: #e2dccd; }
