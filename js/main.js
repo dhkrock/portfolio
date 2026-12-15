@@ -114,7 +114,8 @@ const zoneEl = document.getElementById("find-zone");
 const collectionEl = document.getElementById("collection");
 const throwCountEl = document.getElementById("throw-count");
 let throws = 0;
-try { throws = Number(localStorage.getItem("dk-throws") || 0); } catch {}
+try { throws = Math.floor(Number(localStorage.getItem("dk-throws"))); } catch {}
+if (!Number.isFinite(throws) || throws < 0 || throws > 1e9) throws = 0;
 const showThrows = () => { throwCountEl.textContent = throws === 1 ? "1 time" : `${throws} times`; };
 showThrows();
 
@@ -153,7 +154,7 @@ copyBtn.addEventListener("click", async () => {
     const a = document.querySelector('#contact a[href^="mailto:"]');
     const r = document.createRange(); r.selectNodeContents(a);
     const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
-    copyBtn.textContent = "selected, press Ctrl+C";
+    copyBtn.textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? "selected, press ⌘C" : matchMedia("(pointer: coarse)").matches ? "selected, now copy it" : "selected, press Ctrl+C";
     setTimeout(() => (copyBtn.textContent = "copy"), 3000);
   }
 });

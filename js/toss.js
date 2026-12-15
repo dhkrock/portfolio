@@ -43,7 +43,11 @@ export function initToss({ canvas, onFind, onThrow, isDark = () => false }) {
   let chargeStart = 0, power = 0, flight = null, landed = null, t0 = performance.now();
   let particles = [];
   let found = new Set();
-  try { found = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || "[]")); } catch {}
+  try {
+    // keep only real fact numbers, whatever ended up in storage
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
+    if (Array.isArray(saved)) found = new Set(saved.filter((i) => Number.isInteger(i) && i >= 0 && i < FACTS.length));
+  } catch {}
   const stars = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random() * 0.6, s: Math.random() < 0.2 ? 2 : 1, p: Math.random() * 6 }));
   const clouds = Array.from({ length: 4 }, (_, i) => ({ x: Math.random(), y: 0.12 + Math.random() * 0.22, s: 0.7 + Math.random() * 0.6, v: 0.004 + i * 0.002 }));
 
@@ -83,8 +87,14 @@ export function initToss({ canvas, onFind, onThrow, isDark = () => false }) {
   canvas.addEventListener("pointerup", release);
   canvas.addEventListener("pointercancel", release);
   canvas.addEventListener("keydown", (e) => {
-    if ((e.code === "Space" || e.key === "e" || e.key === "E") && !e.repeat) start(e);
+    if (e.code !== "Space" && e.key !== "e" && e.key !== "E") return;
+    e.preventDefault(); // held space auto-repeats; never let it scroll the page
+    if (!e.repeat) start(e);
   });
+  // if focus leaves mid-charge (alt-tab, tab key, phone call), throw with what was charged
+  canvas.addEventListener("blur", release);
+  window.addEventListener("blur", release);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) release(); });
   canvas.addEventListener("keyup", (e) => {
     if (e.code === "Space" || e.key === "e" || e.key === "E") { e.preventDefault(); release(); }
   });
