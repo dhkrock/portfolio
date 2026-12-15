@@ -360,3 +360,9 @@ footer a { color: var(--grey); }
   .scene .hot > g { transition: none; }
   .scene .star { animation: none; }
 }
+@media (max-width: 380px) {
+  .top { padding: 10px 12px; gap: 8px; }
+  .top .name { font-size: 16px; }
+  .top nav { gap: 9px; font-size: 14px; }
+  .theme { width: 32px; height: 32px; }
+}

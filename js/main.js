@@ -157,3 +157,11 @@ copyBtn.addEventListener("click", async () => {
     setTimeout(() => (copyBtn.textContent = "copy"), 3000);
   }
 });
+
+// back to top: smooth unless the reader prefers less motion; the #top anchor still works without JS
+document.getElementById("to-top").addEventListener("click", (e) => {
+  e.preventDefault();
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  history.replaceState(null, "", location.pathname + location.search);
+});
