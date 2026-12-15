@@ -24,7 +24,7 @@ export const projects = [
     stack: ["Luau", "Rojo", "Lune", "GitHub Actions"],
     media: "assets/projects/magnet-toss.webp",
     panel: "#2b7de0",
-    links: { repo: "https://github.com/dhkrock/magnet-toss" },
+    links: { live: "https://www.roblox.com/games/108227229063180/Magnet-Toss", liveLabel: "Play on Roblox", repo: "https://github.com/dhkrock/magnet-toss" },
   },
   {
     slug: "luau-playground",
