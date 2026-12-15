@@ -1,5 +1,10 @@
 import { projects, hackathons } from "./projects.js";
 import { initToss } from "./toss.js";
+import { sceneSVG, wireScene } from "./scene.js";
+
+const sceneEl = document.getElementById("scene");
+sceneEl.innerHTML = sceneSVG();
+wireScene(sceneEl);
 
 const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 

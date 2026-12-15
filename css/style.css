@@ -227,3 +227,134 @@ footer a { color: var(--grey); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .doodle path { stroke-dashoffset: 0; }
 }
+
+/* hero: the desk scene */
+.hero { padding: 40px 0 10px; }
+.hero__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 28px; margin-bottom: 18px; }
+.hero h1 { font-size: clamp(44px, 6vw, 72px); line-height: 1.02; margin: 0; letter-spacing: -0.01em; }
+.hero__note { margin: 0; max-width: 46ch; color: var(--pen); font-style: italic; font-size: 18px; line-height: 1.4; }
+.intro { padding-top: 26px; }
+.scene-wrap { position: relative; border-radius: 14px; overflow: hidden; border: 1.5px solid var(--ink); box-shadow: var(--shadow); }
+.scene { display: block; width: 100%; height: auto; }
+.scene-tip {
+  position: absolute; left: 0; top: 0; margin: 0; pointer-events: none; white-space: nowrap;
+  font: italic 700 19px/1 var(--body); color: var(--pen); background: var(--bg); padding: 5px 9px; border-radius: 6px;
+  border: 1.5px solid var(--pen); opacity: 0; transition: opacity .12s;
+}
+.scene-tip.on { opacity: 1; }
+
+/* scene palette, light (day) */
+.scene {
+  --wall: #e9dfc9; --wallp: #e1d5bb; --line: #2a241c; --wood: #b77a45; --wood2: #8f5a2e;
+  --sky: #9fd0f2; --r3: #8fb48c; --r2: #5f9466; --r1: #3f7652; --house: #f4efe4; --roof: #b8483b; --lit: #f4efe4;
+  --river: #6fa6cf; --ground: #4d7a4b; --poster: #13213d; --board: #2f5d4b; --boardf: #c79a62; --chalk: #f2efe6;
+  --mon: #d9d2c4; --screen: #ffffff; --lap: #9aa0a8; --lscreen: #1d232c; --mag: #d7261e; --tip: #c9ced6;
+  --mug: #f6f3ec; --tin: #2f5fae; --tin2: #6f93d1; --shade: #2f6f5b; --beam: transparent;
+}
+:root[data-theme="dark"] .scene {
+  --wall: #26232d; --wallp: #2b2833; --line: #0c0b0f; --wood: #5d4330; --wood2: #44301f;
+  --sky: #0c1631; --r3: #1d2b45; --r2: #18253a; --r1: #121c2d; --house: #2a3143; --roof: #3a2b35; --lit: #ffcf6b;
+  --river: #1c3050; --ground: #0f1826; --poster: #0d1830; --board: #1f3d32; --boardf: #6e5538; --chalk: #dfe6df;
+  --mon: #3b3843; --screen: #f2efe6; --lap: #4e535b; --lscreen: #12161c; --mag: #e3382f; --tip: #8a909a;
+  --mug: #cfcabe; --tin: #23477f; --tin2: #4a6ea8; --shade: #2f6f5b; --beam: rgba(255, 214, 130, .16);
+}
+.scene * { stroke-linejoin: round; stroke-linecap: round; }
+.scene .wall { fill: var(--wall); transition: fill .4s; }
+.scene .wallp { stroke: var(--wallp); stroke-width: 6; }
+.scene .frame-out { fill: var(--wood); stroke: var(--line); stroke-width: 3; }
+.scene .frame, .scene .muntin { fill: none; stroke: var(--wood2); stroke-width: 7; }
+.scene .sill { fill: var(--wood); stroke: var(--line); stroke-width: 3; }
+.scene .sky { fill: var(--sky); transition: fill .4s; }
+.scene .ridge3 { fill: var(--r3); } .scene .ridge2 { fill: var(--r2); } .scene .ridge1 { fill: var(--r1); }
+.scene .house { fill: var(--house); stroke: var(--line); stroke-width: 1.5; }
+.scene .roof { fill: var(--roof); stroke: var(--line); stroke-width: 1.5; }
+.scene .lit { fill: var(--lit); }
+.scene .steeple rect:first-child, .scene .steeple > path:nth-child(2) { fill: var(--house); stroke: var(--line); stroke-width: 1.5; }
+.scene .cross { stroke: var(--line); stroke-width: 2; fill: none; }
+.scene .river { fill: var(--river); }
+.scene .ground { fill: var(--ground); }
+.scene .sun { fill: #ffd25a; stroke: var(--line); stroke-width: 2; }
+.scene .moon { fill: #f3ecd2; display: none; }
+.scene .star { fill: #fff; display: none; animation: twinkle 3s ease-in-out infinite; }
+:root[data-theme="dark"] .scene .sun { display: none; }
+:root[data-theme="dark"] .scene .moon, :root[data-theme="dark"] .scene .star { display: block; }
+@keyframes twinkle { 50% { opacity: .3; } }
+.scene .note { font: italic 16px var(--body); fill: var(--line); opacity: .55; }
+:root[data-theme="dark"] .scene .note { fill: #cfc8b8; }
+
+.scene .poster { fill: var(--poster); stroke: var(--line); stroke-width: 3; }
+.scene .poster-t, .scene .poster-s { fill: #d9c48a; font: 700 12px var(--body); letter-spacing: .14em; }
+.scene .poster-s { font-size: 10px; letter-spacing: .08em; }
+.scene .orbit-path { fill: none; stroke: #d9c48a; stroke-width: 1.2; stroke-dasharray: 3 5; }
+.scene .planet { fill: #e9e2cf; stroke: #d9c48a; stroke-width: 1.5; }
+.scene .planet2 { fill: #d9c48a; }
+.scene .probe { fill: #ff6a5c; }
+.scene .probe-trail { fill: none; stroke: #ff6a5c; stroke-width: 1.5; stroke-dasharray: 2 4; }
+.scene .tape { fill: rgba(240, 230, 190, .75); }
+
+.scene .board-frame { fill: var(--boardf); stroke: var(--line); stroke-width: 3; }
+.scene .board { fill: var(--board); }
+.scene .chalk { fill: none; stroke: var(--chalk); stroke-width: 2.4; }
+.scene .redpen { fill: none; stroke: #ff6a5c; stroke-width: 3; }
+.scene .cur1 { fill: #ffd25a; stroke: var(--line); stroke-width: 1.5; }
+.scene .cur2 { fill: #8fd0ff; stroke: var(--line); stroke-width: 1.5; }
+.scene .tray { stroke: var(--line); stroke-width: 6; }
+
+.scene .desk { fill: var(--wood); stroke: var(--line); stroke-width: 3; }
+.scene .desk-front { fill: var(--wood2); stroke: var(--line); stroke-width: 3; }
+.scene .drawer { fill: var(--wood); stroke: var(--line); stroke-width: 2.5; }
+.scene .knob { stroke: var(--line); stroke-width: 5; }
+
+.scene .mon { fill: var(--mon); stroke: var(--line); stroke-width: 3; }
+.scene .screen { fill: var(--screen); stroke: var(--line); stroke-width: 2; }
+.scene .slate-t { font: 700 26px Georgia, serif; fill: #1b1a17; letter-spacing: -.03em; }
+.scene .slate-t .dot { fill: #b3261e; }
+.scene .rule2 { stroke: #1b1a17; stroke-width: 3; }
+.scene .list path { stroke: #1b1a17; stroke-width: 4; opacity: .75; }
+.scene .leader { stroke: #9a9a9a; stroke-width: 2; stroke-dasharray: 1 4; }
+.scene .live { stroke: #b3261e; stroke-width: 4; }
+:root[data-theme="dark"] .scene .screen { filter: drop-shadow(0 0 14px rgba(255, 255, 230, .35)); }
+
+.scene .lap { fill: var(--lap); stroke: var(--line); stroke-width: 3; }
+.scene .lap-screen { fill: var(--lscreen); }
+.scene .code path { stroke-width: 4.5; }
+.scene .c1 { stroke: #ff7b72; } .scene .c2 { stroke: #79c0ff; } .scene .c3 { stroke: #d2a8ff; }
+
+.scene .mag { fill: var(--mag); stroke: var(--line); stroke-width: 3; }
+.scene .tip { fill: var(--tip); stroke: var(--line); stroke-width: 3; }
+.scene .spark { stroke: #e0a400; stroke-width: 3; fill: none; }
+
+.scene .mug { fill: var(--mug); stroke: var(--line); stroke-width: 3; }
+.scene .mug-h { fill: none; stroke: var(--line); stroke-width: 6; }
+.scene .mug-t { font: 700 11px var(--body); fill: #1b1a17; letter-spacing: .06em; }
+.scene .mug-arrow { stroke: #d7261e; stroke-width: 2; fill: none; }
+.scene .steam { stroke: var(--line); stroke-width: 2; fill: none; opacity: .35; }
+:root[data-theme="dark"] .scene .steam { stroke: #cfc8b8; }
+
+.scene .tin { fill: var(--tin); stroke: var(--line); stroke-width: 3; }
+.scene .tin-top { fill: var(--tin2); stroke: var(--line); stroke-width: 3; }
+.scene .tin-ring { fill: none; stroke: #f1e7c9; stroke-width: 2; stroke-dasharray: 4 4; }
+.scene .thread { fill: none; stroke: #d7261e; stroke-width: 2; }
+
+.scene .beam { fill: var(--beam); }
+.scene .lamp { fill: none; stroke: var(--line); stroke-width: 7; }
+:root[data-theme="dark"] .scene .lamp { stroke: #6a6470; }
+.scene .lamp-j { fill: var(--mon); stroke: var(--line); stroke-width: 2; }
+.scene .lamp-shade { fill: var(--shade); stroke: var(--line); stroke-width: 3; }
+
+.scene .hot { cursor: pointer; outline: none; }
+.scene .hot > g { transition: transform .18s cubic-bezier(.3, 1.6, .5, 1); transform-box: fill-box; transform-origin: 50% 100%; }
+.scene .hot:hover > g, .scene .hot:focus-visible > g { transform: translateY(-8px) rotate(-1.5deg); }
+.scene .hot:focus-visible { outline: none; }
+.scene .hot:focus-visible > g { filter: drop-shadow(0 0 0 var(--pen)) drop-shadow(0 0 3px var(--pen)); }
+
+@media (max-width: 560px) {
+  .hero { padding-top: 26px; }
+  .hero__note { font-size: 16px; }
+  .scene-wrap { margin: 0 -18px; border-radius: 0; border-left: 0; border-right: 0; }
+  .scene-tip { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene .hot > g { transition: none; }
+  .scene .star { animation: none; }
+}
