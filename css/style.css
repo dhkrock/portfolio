@@ -387,3 +387,4 @@ footer a { color: var(--grey); }
 .scene .stamp { fill: none; stroke: #c9453a; stroke-width: 2.5; }
 .scene .stamp-t { font: 700 9px var(--body); fill: #c9453a; letter-spacing: .06em; }
 :root[data-theme="dark"] .scene .pages, :root[data-theme="dark"] .scene .paper { fill: #e2dccd; }
+@media (max-width: 760px), (hover: none) { .pchip .peek { display: none; } }
