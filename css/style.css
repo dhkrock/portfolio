@@ -76,6 +76,8 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
   display: inline-block; padding: 0 8px; border-radius: 6px; font-weight: 700; font-size: .92em; line-height: 1.5;
   background: var(--bg2); border: 1px solid var(--rule);
 }
+a.tag { color: var(--ink); text-decoration: none; transition: transform .15s, border-color .15s; }
+a.tag:hover { transform: translateY(-2px) rotate(-1.5deg); border-color: var(--ink); }
 .pchip {
   position: relative; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
   text-decoration: none; color: var(--ink); font-weight: 700;
