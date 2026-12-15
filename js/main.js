@@ -55,7 +55,6 @@ document.getElementById("project-list").innerHTML = projects.map((p) => {
       <ul class="stack">${(p.stack || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
       <div class="btns">
         ${p.links?.live ? `<a class="btn btn--solid" href="${esc(p.links.live)}" target="_blank" rel="noopener">${esc(p.links.liveLabel || "Try it")} ↗</a>` : ""}
-        ${p.links?.repo ? `<a class="btn" href="${esc(p.links.repo)}" target="_blank" rel="noopener">Code ↗</a>` : ""}
       </div>
     </div>
   </article>`;

@@ -3,7 +3,7 @@
 // room goes dark (and the lamp comes on) with the site's theme.
 
 const hot = (id, label, href, body, tip) =>
-  `<a class="hot" href="${href}" data-tip="${tip}" aria-label="${label}"><g>${body}</g></a>`;
+  `<a class="hot" href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""} data-tip="${tip}" aria-label="${label}"><g>${body}</g></a>`;
 
 // a few hand-placed stars for the night sky
 const stars = [[40,30],[90,62],[150,24],[210,48],[262,20],[300,70],[120,96],[330,36],[60,110],[240,104]]
@@ -102,7 +102,7 @@ const luau = hot("luau-playground", "Luau Playground, an interpreter", "#p-luau-
     <path class="lap" d="M-30 122 H252 L240 140 H-18 Z"/>
   </g>`, "Luau Playground");
 
-const magnet = hot("magnet-toss", "Magnet Toss, a Roblox game", "#p-magnet-toss", `
+const magnet = hot("magnet-toss", "Play Magnet Toss on Roblox", "https://www.roblox.com/games/108227229063180/Magnet-Toss", `
   <g transform="translate(772 466)">
     <g transform="rotate(-28 40 30)">
       <path class="mag" d="M0 0 h26 v34 a14 14 0 0 0 28 0 v-34 h26 v34 a40 40 0 0 1 -80 0z"/>
@@ -110,7 +110,7 @@ const magnet = hot("magnet-toss", "Magnet Toss, a Roblox game", "#p-magnet-toss"
       <rect class="tip" x="54" y="0" width="26" height="14"/>
     </g>
     <path class="spark" d="M98 0 l6 -12 M108 10 l12 -4 M94 -10 l-2 -12"/>
-  </g>`, "Magnet Toss");
+  </g>`, "Play Magnet Toss on Roblox");
 
 const mug = hot("fidelity", "Four years at Fidelity", "#fidelity", `
   <g transform="translate(916 466)">
