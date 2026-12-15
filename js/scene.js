@@ -134,14 +134,15 @@ const ledger = hot("ledgerd", "ledgerd, a Java ledger service", "#p-ledgerd", `
     <text class="ledger-t" x="58" y="9" text-anchor="middle" transform="rotate(-3 58 5)">LEDGER</text>
   </g>`, "ledgerd");
 
-// tractor-feed printout spilling over the front of the desk
+// a tractor-feed printout taped to the open wall by the lamp, curling a little at the bottom
 const printout = hot("tally", "tally, a reconciliation tool", "#p-tally", `
-  <g transform="translate(330 528)">
-    <path class="paper" d="M0 0 H96 V20 C 98 40, 94 70, 96 104 H0 C 2 70, -2 40, 0 20 Z"/>
-    <g class="holes">${[8, 24, 40, 56, 72, 88].map((y) => `<circle cx="7" cy="${y}" r="2.4"/><circle cx="89" cy="${y}" r="2.4"/>`).join("")}</g>
-    <path class="print" d="M18 14 H60 M18 26 H78 M18 38 H70 M18 50 H78 M18 62 H54"/>
-    <path class="print-dots" d="M62 26 H76 M60 38 H68 M60 50 H76"/>
-    <g transform="rotate(-12 54 84)"><rect class="stamp" x="24" y="74" width="62" height="18"/><text class="stamp-t" x="55" y="87" text-anchor="middle">OUT OF BAL.</text></g>
+  <g transform="translate(846 314) rotate(3) scale(0.9)">
+    <path class="paper" d="M0 0 H112 V96 C 112 112, 100 122, 84 118 C 70 114, 40 120, 0 116 Z"/>
+    <g class="holes">${[8, 24, 40, 56, 72, 88, 104].map((y) => `<circle cx="7" cy="${y}" r="2.4"/><circle cx="105" cy="${y}" r="2.4"/>`).join("")}</g>
+    <path class="print" d="M18 14 H64 M18 26 H86 M18 38 H78 M18 50 H86 M18 62 H58"/>
+    <path class="print-dots" d="M68 26 H84 M66 38 H76 M66 50 H84"/>
+    <g transform="rotate(-10 56 88)"><rect class="stamp" x="12" y="78" width="90" height="20"/><text class="stamp-t" x="57" y="92" text-anchor="middle">OUT OF BALANCE</text></g>
+    <rect class="tape" x="36" y="-8" width="40" height="14" transform="rotate(-4 56 0)"/>
   </g>`, "tally");
 
 // a blue cookie tin that has, of course, sewing supplies in it
@@ -181,12 +182,12 @@ export function sceneSVG() {
       ${windowView}
       ${orbit}
       ${sketch}
+      ${printout}
       ${desk}
       ${lamp}
       ${slate}
       ${luau}
       ${ledger}
-      ${printout}
       ${magnet}
       ${mug}
       ${tin}
